@@ -63,7 +63,7 @@ export default function Home() {
     children.push(new Paragraph({text:p.name,heading:HeadingLevel.TITLE,spacing:{after:100}}));
     if(generated.header)children.push(new Paragraph({text:generated.header,spacing:{after:260}}));
     if(kind==="resume"){
-      for(const s of generated.sections){children.push(new Paragraph({text:s.heading,heading:HeadingLevel.HEADING_2,border:{bottom:{style:BorderStyle.SINGLE,size:4,color:"9AA8B8"}},spacing:{before:180,after:80}}));for(const b of s.body)children.push(new Paragraph({text:b,bullet:s.heading===labels[lang].skills?{indent:240}:undefined,spacing:{after:80}}));}
+      for(const s of generated.sections){children.push(new Paragraph({text:s.heading,heading:HeadingLevel.HEADING_2,border:{bottom:{style:BorderStyle.SINGLE,size:4,color:"9AA8B8"}},spacing:{before:180,after:80}}));for(const b of s.body)children.push(new Paragraph({text:b,bullet:s.heading===labels[lang].skills?{level:0}:undefined,spacing:{after:80}}));}
     } else {for(const part of generated.letter.split("\n"))children.push(new Paragraph({text:part,spacing:{after:140}}));}
     const doc=new Document({sections:[{properties:{page:{size:{width:12240,height:15840},margin:{top:850,right:900,bottom:850,left:900}}},children}]});
     const blob=await Packer.toBlob(doc);const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=kind==="resume"?"Canadian-Resume.docx":"Canadian-Cover-Letter.docx";a.click();URL.revokeObjectURL(url);setNotice("Documento Word generado en este dispositivo.");
